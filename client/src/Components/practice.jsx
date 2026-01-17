@@ -1,4 +1,5 @@
 import React, {useState} from "react";
+import {BrowserRouter, Routes, Route, NavLink, Link} from "react-router-dom"
 
 function App(){
     return (
@@ -451,5 +452,66 @@ function TodoReactApp(){
 
 
 
+Challenge
 
- 
+ function App(){
+    return (
+        <div>
+            <BrowserRouter>
+            <NavBar />
+            <Routes>
+                <Route path="/" element={<Home />}/>
+                <Route path="/todos" element={<TodoManager />}/>
+                <Route path="/profile" element={<Profile />}/>
+            </Routes>
+
+            </BrowserRouter>
+
+        </div>
+    )
+ }
+
+ function NavBar(){
+    return (
+        <div>
+            <nav>
+                <NavLink to="/">Home</NavLink>
+                <NavLink to="/todos">TodoManager</NavLink>
+                <NavLink to="/profile">Profile</NavLink>
+            </nav>
+
+        </div>
+    )
+ }
+
+ function Home(){
+    return (
+        <div>
+            <h1>Home</h1>
+        </div>
+    )
+ }
+
+  function TodoManager(){
+    const [todos, setTodos]=useState([])
+    return (
+        <div>
+            <ul>
+                {todos.map(todo=>(
+                    <li key={todo.id}>{todo.task}
+                    </li>
+                   
+                ))}
+            </ul>
+        </div>
+    )
+  }
+
+  function Profile(){
+    return (
+        <div>
+            <hi>Profile section</hi>
+
+        </div>
+    )
+  }
